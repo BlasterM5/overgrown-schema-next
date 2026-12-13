@@ -81,7 +81,7 @@ links:
                         string-origins:raycast:
                             distance:
                                 desc: "Ray length. Default the actor's reach."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             block:
                                 desc: "Blocks stop the ray. Default true."
@@ -109,7 +109,7 @@ links:
                                 unspec: true
                             cone_angle:
                                 desc: "Count the target if it's within this angle (degrees) of the ray."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                         string-origins:nothing: {}
                         string-origins:all_of:
@@ -563,15 +563,15 @@ links:
                         string-origins:velocity:
                             x:
                                 desc: "Per-axis mode: each given axis is compared to its own value."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             y:
                                 desc: "Per-axis mode."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             z:
                                 desc: "Per-axis mode."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             axes:
                                 desc: "When no x / y / z: the sum of these axes is compared. Default the total speed."
@@ -583,7 +583,7 @@ links:
                                 unspec: true
                             compare_to:
                                 desc: "Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                         string-origins:fire_type:
                             fire_type:
@@ -610,7 +610,7 @@ links:
                                 unspec: true
                             compare_to:
                                 desc: "Item count. Default 1."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                         string-origins:slider:
                             gui:
@@ -652,7 +652,7 @@ links:
                                 unspec: true
                             compare_to:
                                 desc: "Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                         string-origins:station_state:
                             power:
@@ -767,7 +767,7 @@ links:
                                 unspec: true
                             compare_to:
                                 desc: "Default 1."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                         string-origins:possessed:
                             bientity_condition:
@@ -811,7 +811,7 @@ links:
                                 unspec: true
                             compare_to:
                                 desc: "The rate to compare with."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             frozen:
                                 desc: "Must be frozen (true) or not."
@@ -828,7 +828,7 @@ links:
                                 unspec: true
                             compare_to:
                                 desc: "Default 1."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                         string-origins:nothing: {}
                         string-origins:all_of:
@@ -2105,7 +2105,7 @@ links:
                                 unspec: true
                             compare_to:
                                 desc: "Number of entities in it. Default 1."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                         string-origins:nothing: {}
                         string-origins:all_of:
@@ -2343,6 +2343,7 @@ links:
                       - origins:attachable
                       - origins:blast_resistance
                       - origins:block
+                      - origins:can_be_used
                       - origins:block_entity
                       - origins:block_state
                       - origins:command
@@ -2368,6 +2369,7 @@ links:
                       - origins:or
                       - origins:chance
                     more:
+                        string-origins:can_be_used: {}
                         string-origins:gamerule:
                             gamerule:
                                 desc: "A vanilla rule name (keepInventory) or a datapack gamerule id (my_pack:hard_mode)."
@@ -2392,7 +2394,7 @@ links:
                                 unspec: true
                             compare_to:
                                 desc: "The rate to compare with."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             frozen:
                                 desc: "Must be frozen (true) or not."
@@ -3301,6 +3303,7 @@ links:
                       - origins:set_in_love
                       - origins:swap
                       - origins:tame
+                      - origins:use
                       - origins:teleport_to
                       - origins:transfer
                       - origins:transfer_effects
@@ -3327,6 +3330,19 @@ links:
                       - origins:raycast_between
                       - origins:remove_from_set
                     more:
+                        string-origins:use:
+                            stack:
+                                desc: "Use this item instead of what the entity is holding (a temporary copy; the real hands aren't changed)."
+                                link: item_stack
+                                unspec: true
+                            hand:
+                                desc: "Which hand to use. Default: main hand, then off hand (like a player)."
+                                enum: [main_hand, off_hand]
+                                unspec: true
+                            swing_hand:
+                                desc: "Play the arm swing. Default true."
+                                enum: [true, false]
+                                unspec: true
                         string-origins:cast_spell:
                             spell:
                                 desc: "Must be an active spell."
@@ -3344,7 +3360,7 @@ links:
                         string-origins:possess:
                             duration:
                                 desc: "Ticks. Default -1 (until ended)."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             end_action:
                                 desc: "Runs when the possession ends."
@@ -3442,7 +3458,7 @@ links:
                         string-origins:possession:
                             duration:
                                 desc: "Ticks. Default -1 (until ended)."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             end_action:
                                 desc: "Runs when the possession ends."
@@ -3822,15 +3838,15 @@ links:
                         string-origins:mount:
                             x:
                                 desc: "Seat offset. Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             y:
                                 desc: "Seat offset. Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             z:
                                 desc: "Seat offset. Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             space:
                                 desc: "How the offset is turned. Default world."
@@ -4509,6 +4525,7 @@ links:
                       - origins:toggle
                       - origins:trigger_cooldown
                       - origins:unfreeze
+                      - origins:use
                       - origins:end_possession
                       - origins:tick_rate
                       - origins:open_station
@@ -4598,6 +4615,19 @@ links:
                       - origins:revoke_advancement
 
                     more:
+                        string-origins:use:
+                            stack:
+                                desc: "Use this item instead of what the entity is holding (a temporary copy; the real hands aren't changed)."
+                                link: item_stack
+                                unspec: true
+                            hand:
+                                desc: "Which hand to use. Default: main hand, then off hand (like a player)."
+                                enum: [main_hand, off_hand]
+                                unspec: true
+                            swing_hand:
+                                desc: "Play the arm swing. Default true."
+                                enum: [true, false]
+                                unspec: true
                         string-origins:open_station:
                             station:
                                 desc: "A vanilla station screen to open (works anywhere). Ignored when power is set."
@@ -4640,7 +4670,7 @@ links:
                                 unspec: true
                             count:
                                 desc: "Default the item's count (consume: 1)."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                         string-origins:gui_craft:
                             input:
@@ -4760,15 +4790,15 @@ links:
                                 unspec: true
                             x:
                                 desc: "A fixed place instead. Default the entity's eyes."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             y:
                                 desc: ""
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             z:
                                 desc: ""
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             dimension:
                                 desc: "Default the entity's."
@@ -4784,11 +4814,11 @@ links:
                                 unspec: true
                             pitch:
                                 desc: ""
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             yaw:
                                 desc: ""
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             facing_entity:
                                 desc: "Turn the camera toward entity. Default false."
@@ -4808,7 +4838,7 @@ links:
                                 unspec: true
                             fov:
                                 desc: "1 to 150. Default 70."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             flash:
                                 desc: "Default false."
@@ -4816,7 +4846,7 @@ links:
                                 unspec: true
                             size:
                                 desc: "Image size, 1 to 2048. Default the film's."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             result:
                                 desc: "What the holder gets. Default photograph."
@@ -4836,7 +4866,7 @@ links:
                                 unspec: true
                             count:
                                 desc: "How many pictures, max 64. Default 1."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             pictures:
                                 desc: "One picture per entry, each overriding any view / style field. Replaces count."
@@ -4850,15 +4880,15 @@ links:
                                             unspec: true
                                         x:
                                             desc: "A fixed place instead. Default the entity's eyes."
-                                            link: number_or_expression
+                                            link: number_or_expression_unspec
                                             unspec: true
                                         y:
                                             desc: ""
-                                            link: number_or_expression
+                                            link: number_or_expression_unspec
                                             unspec: true
                                         z:
                                             desc: ""
-                                            link: number_or_expression
+                                            link: number_or_expression_unspec
                                             unspec: true
                                         dimension:
                                             desc: "Default the entity's."
@@ -4874,11 +4904,11 @@ links:
                                             unspec: true
                                         pitch:
                                             desc: ""
-                                            link: number_or_expression
+                                            link: number_or_expression_unspec
                                             unspec: true
                                         yaw:
                                             desc: ""
-                                            link: number_or_expression
+                                            link: number_or_expression_unspec
                                             unspec: true
                                         facing_entity:
                                             desc: "Turn the camera toward entity. Default false."
@@ -4898,7 +4928,7 @@ links:
                                             unspec: true
                                         fov:
                                             desc: "1 to 150. Default 70."
-                                            link: number_or_expression
+                                            link: number_or_expression_unspec
                                             unspec: true
                                         flash:
                                             desc: "Default false."
@@ -4928,7 +4958,7 @@ links:
                                 unspec: true
                             index:
                                 desc: "Which photo of a stack. Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             all:
                                 desc: "Every photo of the stack. Default false."
@@ -4944,7 +4974,7 @@ links:
                                 unspec: true
                             limit:
                                 desc: "Max entities; 0 = no limit."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             block_action:
                                 desc: "At the 'at' block."
@@ -4980,7 +5010,7 @@ links:
                                 unspec: true
                             update_delay:
                                 desc: "Ticks. Default 5."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                         string-origins:teleport_to_picture:
                             slot:
@@ -4989,7 +5019,7 @@ links:
                                 unspec: true
                             index:
                                 desc: "Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             to:
                                 desc: "Default center."
@@ -5005,7 +5035,7 @@ links:
                                 unspec: true
                             max_distance:
                                 desc: ""
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             before_action:
                                 desc: ""
@@ -5048,7 +5078,7 @@ links:
                                 unspec: true
                             rate:
                                 desc: "Ticks per second (normal = 20)."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             frozen:
                                 desc: "Freeze (true) or unfreeze."
@@ -5056,11 +5086,11 @@ links:
                                 unspec: true
                             step:
                                 desc: "While frozen: advance this many ticks."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             sprint:
                                 desc: "Run this many ticks as fast as possible."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             reset:
                                 desc: "Back to normal for that scope. Default false."
@@ -6211,18 +6241,24 @@ links:
                                     fall_distance		|number		|The accumulated fall distance.
                                     air					|number		|Remaining air (in ticks).
                                     fire_ticks			|number		|Remaining fire (in ticks).
+                                    custom_name			|text		|Sets the entity's name tag text. No value removes the custom name.
+                                    variant				|string		|The mob's variant (cat, wolf, frog, horse, llama, parrot, axolotl, rabbit, fox, mooshroom, shulker...). A variant id or name, or next, previous, random.
+                                    color				|string		|Sheep wool, or wolf / cat collar color (shulkers: their color variant). A dye color (red, light_blue...), or next, previous, random.
                                 helper:
                                     title: Entity Data
                                     id: enums
                                     list: entity_data
                                 link: meta_key
                             value:
-                                desc: The new value. For a boolean property, omitting value inverts the current state. For a numeric property, omitting value does nothing.
+                                desc: "The new value: a boolean, number, or text depending on data. For a boolean property, omitting it inverts the current state; for a numeric one, omitting it does nothing; for custom_name, omitting it removes the name."
+                                unspec: true
                                 or:
                                   - title: boolean
                                     link: boolean_optional
                                   - title: number
                                     type: number
+                                  - title: text
+                                    link: text_component
                         string-origins:set_entity_data:
                             data:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/modify_entity_data
@@ -6240,18 +6276,24 @@ links:
                                     fall_distance		|number		|The accumulated fall distance.
                                     air					|number		|Remaining air (in ticks).
                                     fire_ticks			|number		|Remaining fire (in ticks).
+                                    custom_name			|text		|Sets the entity's name tag text. No value removes the custom name.
+                                    variant				|string		|The mob's variant (cat, wolf, frog, horse, llama, parrot, axolotl, rabbit, fox, mooshroom, shulker...). A variant id or name, or next, previous, random.
+                                    color				|string		|Sheep wool, or wolf / cat collar color (shulkers: their color variant). A dye color (red, light_blue...), or next, previous, random.
                                 helper:
                                     title: Entity Data
                                     id: enums
                                     list: entity_data
                                 link: meta_key
                             value:
-                                desc: The new value. For a boolean property, omitting value inverts the current state. For a numeric property, omitting value does nothing.
+                                desc: "The new value: a boolean, number, or text depending on data. For a boolean property, omitting it inverts the current state; for a numeric one, omitting it does nothing; for custom_name, omitting it removes the name."
+                                unspec: true
                                 or:
                                   - title: boolean
                                     link: boolean_optional
                                   - title: number
                                     type: number
+                                  - title: text
+                                    link: text_component
                         string-origins:change_entity_data:
                             data:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/modify_entity_data
@@ -6269,18 +6311,24 @@ links:
                                     fall_distance		|number		|The accumulated fall distance.
                                     air					|number		|Remaining air (in ticks).
                                     fire_ticks			|number		|Remaining fire (in ticks).
+                                    custom_name			|text		|Sets the entity's name tag text. No value removes the custom name.
+                                    variant				|string		|The mob's variant (cat, wolf, frog, horse, llama, parrot, axolotl, rabbit, fox, mooshroom, shulker...). A variant id or name, or next, previous, random.
+                                    color				|string		|Sheep wool, or wolf / cat collar color (shulkers: their color variant). A dye color (red, light_blue...), or next, previous, random.
                                 helper:
                                     title: Entity Data
                                     id: enums
                                     list: entity_data
                                 link: meta_key
                             value:
-                                desc: The new value. For a boolean property, omitting value inverts the current state. For a numeric property, omitting value does nothing.
+                                desc: "The new value: a boolean, number, or text depending on data. For a boolean property, omitting it inverts the current state; for a numeric one, omitting it does nothing; for custom_name, omitting it removes the name."
+                                unspec: true
                                 or:
                                   - title: boolean
                                     link: boolean_optional
                                   - title: number
                                     type: number
+                                  - title: text
+                                    link: text_component
                         string-origins:modify_resource:
                             resource:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/modify_resource
@@ -7189,6 +7237,14 @@ links:
                                 desc: "Runs right before the teleport, after the destination was found and teleporting is allowed. If the entity is removed by it, the teleport is skipped."
                                 link: entity_action
                                 unspec: true
+                            heightmap:
+                                desc: "Land on the ground: the destination's Y becomes the top block of that column (by this heightmap) + 1, and y is then an offset above it (0 = standing on the ground). If the column has no ground, fail_action runs. world_surface = highest non-air block; motion_blocking = highest block that blocks movement or holds fluid; motion_blocking_no_leaves = same but ignores leaves; ocean_floor = highest solid block (sea floor under water)."
+                                enum: [world_surface, motion_blocking, motion_blocking_no_leaves, ocean_floor]
+                                unspec: true
+                            wait_for_chunks:
+                                desc: "If the destination isn't loaded yet, load it first and teleport when it's ready (instead of failing with loaded_chunks_only, or landing in unloaded terrain). fail_action runs if it can't. Default false."
+                                enum: [true, false]
+                                unspec: true
                         string-origins:teleport_to_location:
                             id:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/teleport_to_location/
@@ -7472,7 +7528,7 @@ links:
                         string-origins:update_picture:
                             index:
                                 desc: "Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             all:
                                 desc: "Default false."
@@ -7480,7 +7536,7 @@ links:
                                 unspec: true
                             delay:
                                 desc: "Ticks. Default 5."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             success_action:
                                 desc: ""
@@ -7727,10 +7783,53 @@ links:
                       - origins:spawn_entity
                       - origins:glow
                       - origins:spawn_particles
+                      - origins:use
+                      - origins:play_sound
                       - origins:store_data
                       - origins:tick_rate
                       - origins:redstone_pulse
                     more:
+                        string-origins:use:
+                            stack:
+                                desc: "Use this item instead of what the entity is holding (a temporary copy; the real hands aren't changed)."
+                                link: item_stack
+                                unspec: true
+                            hand:
+                                desc: "Which hand to use. Default: main hand, then off hand (like a player)."
+                                enum: [main_hand, off_hand]
+                                unspec: true
+                            swing_hand:
+                                desc: "Play the arm swing. Default true."
+                                enum: [true, false]
+                                unspec: true
+                            direction:
+                                desc: "Which face of the block is clicked. Default the face toward the actor (or the hit face, if the action came from a raycast)."
+                                enum: [up, down, north, south, east, west]
+                                unspec: true
+                        string-origins:play_sound:
+                            sound:
+                                desc: "The sound."
+                                link: meta_sound_event
+                                required: true
+                            category:
+                                desc: "Volume slider it follows. Default blocks."
+                                link: sound_category
+                                unspec: true
+                            volume:
+                                desc: "Default 1."
+                                type: number
+                                unspec: true
+                            pitch:
+                                desc: "Default 1."
+                                type: number
+                                unspec: true
+                            index:
+                                desc: Which of the sound event's variants to play (same as the entity version). Default random.
+                                unspec: true
+                                or:
+                                  - type: integer
+                                  - title: expression
+                                    link: expression
                         string-origins:redstone_pulse:
                             mode:
                                 desc: "receive = the block acts powered; emit = it powers its neighbours. Default receive."
@@ -7798,7 +7897,7 @@ links:
                                 required: true
                             count:
                                 desc: "How many. Default 1."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             speed:
                                 desc: "Particle speed."
@@ -7814,27 +7913,27 @@ links:
                                 unspec: true
                             offset_x:
                                 desc: "Move the spawn point. Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             offset_y:
                                 desc: "Move the spawn point. Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             offset_z:
                                 desc: "Move the spawn point. Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             velocity_x:
                                 desc: "Starting motion. Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             velocity_y:
                                 desc: "Starting motion. Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             velocity_z:
                                 desc: "Starting motion. Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             anchor:
                                 desc: "Which point of the block it starts from. Default hit."
@@ -7864,7 +7963,7 @@ links:
                                 unspec: true
                             rate:
                                 desc: "Ticks per second (normal = 20)."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             frozen:
                                 desc: "Freeze (true) or unfreeze."
@@ -7872,11 +7971,11 @@ links:
                                 unspec: true
                             step:
                                 desc: "While frozen: advance this many ticks."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             sprint:
                                 desc: "Run this many ticks as fast as possible."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             reset:
                                 desc: "Back to normal for that scope. Default false."
@@ -8222,7 +8321,6 @@ links:
     meta_power_type:
         enum:
           - $Regular Types
-
           - origins:nothing
           - origins:simple
           - origins:attribute
@@ -8251,7 +8349,10 @@ links:
           - origins:invulnerability
           - origins:item_on_item
           - origins:keep_inventory
+          - origins:mob_ai
+          - origins:mob_pathing
           - origins:model_color
+          - origins:modify_trade
           - origins:night_vision
           - origins:overlay
           - origins:particle
@@ -8264,6 +8365,7 @@ links:
           - origins:replace_loot_table
           - origins:replace_sound_emission
           - origins:replace_sound_reception
+          - origins:replace_texture
           - origins:resource
           - origins:restrict_armor
           - origins:scale
@@ -8294,7 +8396,6 @@ links:
           - origins:brewing_stand
           - origins:gui
           - sync:mobs_ignore
-
           - $Action Types
 
           - origins:action_on_block_break
@@ -8528,6 +8629,705 @@ links:
                 hooks: [fix_cond]
                 extend: meta_power_type
                 more:
+                    string-origins:replace_texture:
+                        textures:
+                            desc: "Swaps that always apply. Object of key to replacement. A key is a texture id with a folder (minecraft:block/stone), an item / block / entity id without one (minecraft:diamond_sword), a tag (#minecraft:logs), or a regex pattern (minecraft:block/(.*)_planks; $1, $2 in the replacement refer to its groups). A replacement is one texture id, or for item / block / entity / tag keys an object of texture name to texture id."
+                            link: nbt
+                            unspec: true
+                        rules:
+                            desc: Swaps that apply only when the rule's conditions pass.
+                            unspec: true
+                            type: list
+                            vals:
+                                type: object
+                                props:
+                                    textures:
+                                        desc: "Object of key to replacement. A key is a texture id with a folder (minecraft:block/stone), an item / block / entity id without one (minecraft:diamond_sword), a tag (#minecraft:logs), or a regex pattern (minecraft:block/(.*)_planks; $1, $2 in the replacement refer to its groups). A replacement is one texture id, or for item / block / entity / tag keys an object of texture name to texture id."
+                                        link: nbt
+                                        required: true
+                                    item_condition:
+                                        link: item_condition
+                                        unspec: true
+                                    block_condition:
+                                        link: block_condition
+                                        unspec: true
+                                    bientity_condition:
+                                        desc: "Actor = the holder, target = the entity being drawn."
+                                        link: bientity_condition
+                                        unspec: true
+                        seen_by:
+                            desc: "Who sees the swap: only the power's holder, or every player. Default holder."
+                            enum: [holder, everyone]
+                            unspec: true
+                        priority:
+                            desc: "When several powers swap the same texture, the higher priority wins. Default 0."
+                            type: integer
+                            unspec: true
+                        overlay:
+                            desc: "Draw the new texture over the original instead of replacing it. Default false."
+                            enum: [true, false]
+                            unspec: true
+                        see_through:
+                            desc: "Transparent pixels of the new texture show what is behind (false = they show the original). Default true."
+                            enum: [true, false]
+                            unspec: true
+                    string-origins:mob_ai:
+                        remove:
+                            desc: "Goals to remove: a category (all, goals, targets, wander, look_around, look_at, melee, ranged, follow_owner, panic, flee, swim, revenge, brain) or a goal class name (e.g. TemptGoal). all / brain also switch off brain-based AI (villagers, piglins...)."
+                            or:
+                              - title: single
+                                type: string
+                              - title: multiple
+                                type: list
+                                vals:
+                                    type: string
+                            unspec: true
+                        goals:
+                            desc: "Goals to add. goto, mine, collect, farm, explore and tunnel work on players only (a player is driven like a bot)."
+                            type: list
+                            vals:
+                                type: object
+                                props:
+                                    type:
+                                        required: true
+                                        enum: [origins:wander, origins:look_around, origins:look_at, origins:melee_attack, origins:follow, origins:flee, origins:custom, origins:target_action, origins:goto, origins:mine, origins:collect, origins:farm, origins:explore, origins:tunnel]
+                                        more:
+                                            string-origins:wander:
+                                                priority:
+                                                    desc: "Lower = more important. Default 6."
+                                                    type: integer
+                                                    unspec: true
+                                                speed:
+                                                    desc: "Default 1.0."
+                                                    type: number
+                                                    unspec: true
+                                                interval:
+                                                    desc: "Default 120."
+                                                    type: integer
+                                                    unspec: true
+                                                horizontal_range:
+                                                    desc: "Default 10."
+                                                    type: integer
+                                                    unspec: true
+                                                vertical_range:
+                                                    desc: "Default 7."
+                                                    type: integer
+                                                    unspec: true
+                                                condition:
+                                                    desc: "The goal only runs while this passes (entity condition on the mob)."
+                                                    link: entity_condition
+                                                    unspec: true
+                                            string-origins:look_around:
+                                                priority:
+                                                    desc: "Lower = more important. Default 8."
+                                                    type: integer
+                                                    unspec: true
+                                                condition:
+                                                    desc: "The goal only runs while this passes (entity condition on the mob)."
+                                                    link: entity_condition
+                                                    unspec: true
+                                            string-origins:look_at:
+                                                priority:
+                                                    desc: "Lower = more important. Default 7."
+                                                    type: integer
+                                                    unspec: true
+                                                range:
+                                                    desc: "Default 8.0."
+                                                    type: number
+                                                    unspec: true
+                                                chance:
+                                                    desc: "Default 0.02."
+                                                    type: number
+                                                    unspec: true
+                                                bientity_condition:
+                                                    desc: "Looks at nearby entities passing this."
+                                                    link: bientity_condition
+                                                    unspec: true
+                                                condition:
+                                                    desc: "The goal only runs while this passes (entity condition on the mob)."
+                                                    link: entity_condition
+                                                    unspec: true
+                                            string-origins:melee_attack:
+                                                priority:
+                                                    desc: "Lower = more important. Default 2."
+                                                    type: integer
+                                                    unspec: true
+                                                speed:
+                                                    desc: "Default 1.0."
+                                                    type: number
+                                                    unspec: true
+                                                pause_when_idle:
+                                                    desc: "Default false."
+                                                    enum: [true, false]
+                                                    unspec: true
+                                                attack_cooldown:
+                                                    desc: "Ticks. Default 0."
+                                                    type: integer
+                                                    min: 0
+                                                    max: 72000
+                                                    unspec: true
+                                                condition:
+                                                    desc: "The goal only runs while this passes (entity condition on the mob)."
+                                                    link: entity_condition
+                                                    unspec: true
+                                            string-origins:follow:
+                                                priority:
+                                                    desc: "Lower = more important. Default 4."
+                                                    type: integer
+                                                    unspec: true
+                                                target:
+                                                    desc: "owner follows its owner, nearest the nearest entity passing bientity_condition. Default owner."
+                                                    enum: [owner, nearest]
+                                                    unspec: true
+                                                bientity_condition:
+                                                    link: bientity_condition
+                                                    unspec: true
+                                                speed:
+                                                    desc: "Default 1.0."
+                                                    type: number
+                                                    unspec: true
+                                                start_distance:
+                                                    desc: "Default 6.0."
+                                                    type: number
+                                                    unspec: true
+                                                stop_distance:
+                                                    desc: "Default 2.5."
+                                                    type: number
+                                                    unspec: true
+                                                range:
+                                                    desc: "Default 16.0."
+                                                    type: number
+                                                    unspec: true
+                                                teleport_distance:
+                                                    desc: "0 = never. Default 0."
+                                                    type: number
+                                                    unspec: true
+                                                condition:
+                                                    desc: "The goal only runs while this passes (entity condition on the mob)."
+                                                    link: entity_condition
+                                                    unspec: true
+                                            string-origins:flee:
+                                                priority:
+                                                    desc: "Lower = more important. Default 1."
+                                                    type: integer
+                                                    unspec: true
+                                                range:
+                                                    desc: "Default 8.0."
+                                                    type: number
+                                                    unspec: true
+                                                speed:
+                                                    desc: "Default 1.0."
+                                                    type: number
+                                                    unspec: true
+                                                fast_speed:
+                                                    desc: "Default 1.25."
+                                                    type: number
+                                                    unspec: true
+                                                bientity_condition:
+                                                    desc: "Runs from entities passing this (pathfinding mobs only)."
+                                                    link: bientity_condition
+                                                    unspec: true
+                                                condition:
+                                                    desc: "The goal only runs while this passes (entity condition on the mob)."
+                                                    link: entity_condition
+                                                    unspec: true
+                                            string-origins:custom:
+                                                priority:
+                                                    desc: "Lower = more important. Default 3."
+                                                    type: integer
+                                                    unspec: true
+                                                controls:
+                                                    desc: "What the goal takes over. Default none."
+                                                    type: list
+                                                    vals:
+                                                        enum: [move, look, jump, target]
+                                                    unspec: true
+                                                start_condition:
+                                                    link: entity_condition
+                                                    unspec: true
+                                                continue_condition:
+                                                    link: entity_condition
+                                                    unspec: true
+                                                start_action:
+                                                    link: entity_action
+                                                    unspec: true
+                                                tick_action:
+                                                    link: entity_action
+                                                    unspec: true
+                                                stop_action:
+                                                    link: entity_action
+                                                    unspec: true
+                                                interval:
+                                                    desc: "Default 1."
+                                                    type: integer
+                                                    unspec: true
+                                                duration:
+                                                    desc: "Default 0."
+                                                    type: integer
+                                                    unspec: true
+                                                cooldown:
+                                                    desc: "Default 0."
+                                                    type: integer
+                                                    unspec: true
+                                                condition:
+                                                    desc: "The goal only runs while this passes (entity condition on the mob)."
+                                                    link: entity_condition
+                                                    unspec: true
+                                            string-origins:target_action:
+                                                priority:
+                                                    desc: "Lower = more important. Default 2."
+                                                    type: integer
+                                                    unspec: true
+                                                controls:
+                                                    desc: "What the goal takes over. Default none."
+                                                    type: list
+                                                    vals:
+                                                        enum: [move, look, jump, target]
+                                                    unspec: true
+                                                min_distance:
+                                                    desc: "Default 0.0."
+                                                    type: number
+                                                    unspec: true
+                                                max_distance:
+                                                    desc: "Default 16.0."
+                                                    type: number
+                                                    unspec: true
+                                                must_see:
+                                                    desc: "Default true."
+                                                    enum: [true, false]
+                                                    unspec: true
+                                                bientity_condition:
+                                                    link: bientity_condition
+                                                    unspec: true
+                                                entity_action:
+                                                    link: entity_action
+                                                    unspec: true
+                                                bientity_action:
+                                                    desc: "Actor = the mob, target = its target."
+                                                    link: bientity_action
+                                                    unspec: true
+                                                cooldown:
+                                                    desc: "Default 20."
+                                                    type: integer
+                                                    unspec: true
+                                                duration:
+                                                    desc: "Default 0."
+                                                    type: integer
+                                                    unspec: true
+                                                condition:
+                                                    desc: "The goal only runs while this passes (entity condition on the mob)."
+                                                    link: entity_condition
+                                                    unspec: true
+                                            string-origins:goto:
+                                                priority:
+                                                    desc: "Lower = more important. Default 4."
+                                                    type: integer
+                                                    unspec: true
+                                                x:
+                                                    type: number
+                                                    required: true
+                                                y:
+                                                    type: number
+                                                    required: true
+                                                z:
+                                                    type: number
+                                                    required: true
+                                                range:
+                                                    desc: "Default 1.0."
+                                                    type: number
+                                                    unspec: true
+                                                speed:
+                                                    desc: "Default 1.0."
+                                                    type: number
+                                                    unspec: true
+                                                condition:
+                                                    desc: "The goal only runs while this passes (entity condition on the mob)."
+                                                    link: entity_condition
+                                                    unspec: true
+                                            string-origins:mine:
+                                                priority:
+                                                    desc: "Lower = more important. Default 5."
+                                                    type: integer
+                                                    unspec: true
+                                                blocks:
+                                                    desc: "Block id / tag, or a list of them."
+                                                    or:
+                                                      - title: single
+                                                        link: identifier
+                                                      - title: multiple
+                                                        type: list
+                                                        vals:
+                                                            link: identifier
+                                                    unspec: true
+                                                block_condition:
+                                                    link: block_condition
+                                                    unspec: true
+                                                search_range:
+                                                    desc: "Default 32."
+                                                    type: integer
+                                                    unspec: true
+                                                amount:
+                                                    desc: "0 = no limit. Default 0."
+                                                    type: integer
+                                                    unspec: true
+                                                collect:
+                                                    desc: "Default true."
+                                                    enum: [true, false]
+                                                    unspec: true
+                                                speed:
+                                                    desc: "Default 1.0."
+                                                    type: number
+                                                    unspec: true
+                                                condition:
+                                                    desc: "The goal only runs while this passes (entity condition on the mob)."
+                                                    link: entity_condition
+                                                    unspec: true
+                                            string-origins:collect:
+                                                priority:
+                                                    desc: "Lower = more important. Default 4."
+                                                    type: integer
+                                                    unspec: true
+                                                item_condition:
+                                                    link: item_condition
+                                                    unspec: true
+                                                range:
+                                                    desc: "Default 16.0."
+                                                    type: number
+                                                    max: 64
+                                                    unspec: true
+                                                speed:
+                                                    desc: "Default 1.0."
+                                                    type: number
+                                                    unspec: true
+                                                condition:
+                                                    desc: "The goal only runs while this passes (entity condition on the mob)."
+                                                    link: entity_condition
+                                                    unspec: true
+                                            string-origins:farm:
+                                                priority:
+                                                    desc: "Lower = more important. Default 5."
+                                                    type: integer
+                                                    unspec: true
+                                                range:
+                                                    desc: "Default 16."
+                                                    type: integer
+                                                    max: 64
+                                                    unspec: true
+                                                replant:
+                                                    desc: "Default true."
+                                                    enum: [true, false]
+                                                    unspec: true
+                                                collect:
+                                                    desc: "Default true."
+                                                    enum: [true, false]
+                                                    unspec: true
+                                                speed:
+                                                    desc: "Default 1.0."
+                                                    type: number
+                                                    unspec: true
+                                                condition:
+                                                    desc: "The goal only runs while this passes (entity condition on the mob)."
+                                                    link: entity_condition
+                                                    unspec: true
+                                            string-origins:explore:
+                                                priority:
+                                                    desc: "Lower = more important. Default 7."
+                                                    type: integer
+                                                    unspec: true
+                                                distance:
+                                                    desc: "Default 64."
+                                                    type: integer
+                                                    unspec: true
+                                                speed:
+                                                    desc: "Default 1.0."
+                                                    type: number
+                                                    unspec: true
+                                                condition:
+                                                    desc: "The goal only runs while this passes (entity condition on the mob)."
+                                                    link: entity_condition
+                                                    unspec: true
+                                            string-origins:tunnel:
+                                                priority:
+                                                    desc: "Lower = more important. Default 5."
+                                                    type: integer
+                                                    unspec: true
+                                                length:
+                                                    desc: "Default 32."
+                                                    type: integer
+                                                    unspec: true
+                                                width:
+                                                    desc: "Default 1."
+                                                    type: integer
+                                                    unspec: true
+                                                height:
+                                                    desc: "Default 2."
+                                                    type: integer
+                                                    unspec: true
+                                                speed:
+                                                    desc: "Default 1.0."
+                                                    type: number
+                                                    unspec: true
+                                                condition:
+                                                    desc: "The goal only runs while this passes (entity condition on the mob)."
+                                                    link: entity_condition
+                                                    unspec: true
+
+                            unspec: true
+                        targets:
+                            desc: "Target-picking goals to add."
+                            type: list
+                            vals:
+                                type: object
+                                props:
+                                    type:
+                                        required: true
+                                        enum: [origins:target, origins:retaliate, origins:defend]
+                                        more:
+                                            string-origins:target:
+                                                priority:
+                                                    desc: "Lower = more important. Default 2."
+                                                    type: integer
+                                                    unspec: true
+                                                range:
+                                                    desc: "Default the mob's follow range."
+                                                    type: number
+                                                    unspec: true
+                                                must_see:
+                                                    desc: "Default true."
+                                                    enum: [true, false]
+                                                    unspec: true
+                                                interval:
+                                                    desc: "Default 10."
+                                                    type: integer
+                                                    unspec: true
+                                                bientity_condition:
+                                                    desc: "Picks the nearest entity passing this as its target."
+                                                    link: bientity_condition
+                                                    unspec: true
+                                                condition:
+                                                    desc: "The goal only runs while this passes (entity condition on the mob)."
+                                                    link: entity_condition
+                                                    unspec: true
+                                            string-origins:retaliate:
+                                                priority:
+                                                    desc: "Lower = more important. Default 1."
+                                                    type: integer
+                                                    unspec: true
+                                                bientity_condition:
+                                                    link: bientity_condition
+                                                    unspec: true
+                                                alert_others:
+                                                    desc: "Default false."
+                                                    enum: [true, false]
+                                                    unspec: true
+                                                alert_range:
+                                                    desc: "Default 10.0."
+                                                    type: number
+                                                    unspec: true
+                                                condition:
+                                                    desc: "The goal only runs while this passes (entity condition on the mob)."
+                                                    link: entity_condition
+                                                    unspec: true
+                                            string-origins:defend:
+                                                priority:
+                                                    desc: "Lower = more important. Default 1."
+                                                    type: integer
+                                                    unspec: true
+                                                protect:
+                                                    desc: "owner or nearest. Default owner."
+                                                    enum: [owner, nearest]
+                                                    unspec: true
+                                                protect_condition:
+                                                    link: bientity_condition
+                                                    unspec: true
+                                                range:
+                                                    desc: "Default 16.0."
+                                                    type: number
+                                                    unspec: true
+                                                attackers:
+                                                    desc: "Target whoever attacks the protected entity. Default true."
+                                                    enum: [true, false]
+                                                    unspec: true
+                                                attacked:
+                                                    desc: "Target whatever the protected entity attacks. Default true."
+                                                    enum: [true, false]
+                                                    unspec: true
+                                                interval:
+                                                    desc: "Default 10."
+                                                    type: integer
+                                                    unspec: true
+                                                bientity_condition:
+                                                    link: bientity_condition
+                                                    unspec: true
+                                                condition:
+                                                    desc: "The goal only runs while this passes (entity condition on the mob)."
+                                                    link: entity_condition
+                                                    unspec: true
+
+                            unspec: true
+                        never_target:
+                            desc: "Actor = the mob, target = a candidate; the mob never targets entities that pass."
+                            link: bientity_condition
+                            unspec: true
+                        attack_damage:
+                            desc: "Gives the mob this attack damage (needed by mobs without one when they get melee_attack)."
+                            type: number
+                            unspec: true
+                        reapply_interval:
+                            desc: "Ticks between re-checks (re-adds goals another mod or a reload removed). Default 20."
+                            type: integer
+                            unspec: true
+                    string-origins:mob_pathing:
+                        jump_height:
+                            desc: "Highest step its paths may jump up, in whole blocks (0-8). Default normal."
+                            link: number_or_expression_unspec
+                            unspec: true
+                        drop_height:
+                            desc: "Highest drop its paths may walk off, in whole blocks (0-256). Default normal."
+                            link: number_or_expression_unspec
+                            unspec: true
+                        airborne_pathing:
+                            desc: "Keep following the path while in the air (leaping, knocked up, flying): a path point counts as reached while it's up to airborne_reach blocks above it. Default false."
+                            enum: [true, false]
+                            unspec: true
+                        airborne_reach:
+                            desc: "With airborne_pathing: how high above a path point still counts as on it. Default 4.0."
+                            type: number
+                            unspec: true
+                        walkable:
+                            desc: "Blocks it may treat as walkable floor even if normally not."
+                            link: block_condition
+                            unspec: true
+                        blocked:
+                            desc: "Blocks it must never walk into."
+                            link: block_condition
+                            unspec: true
+                        avoid:
+                            desc: "Blocks it prefers to go around (higher penalty = stronger)."
+                            type: list
+                            vals:
+                                type: object
+                                props:
+                                    block_condition:
+                                        link: block_condition
+                                        required: true
+                                    penalty:
+                                        desc: "Default 8.0."
+                                        type: number
+                                        unspec: true
+
+                            unspec: true
+                        penalties:
+                            desc: "Override the cost of vanilla path types. Negative = never."
+                            type: object
+                            props:
+                                blocked:
+                                    type: number
+                                    unspec: true
+                                open:
+                                    type: number
+                                    unspec: true
+                                walkable:
+                                    type: number
+                                    unspec: true
+                                walkable_door:
+                                    type: number
+                                    unspec: true
+                                trapdoor:
+                                    type: number
+                                    unspec: true
+                                powder_snow:
+                                    type: number
+                                    unspec: true
+                                danger_powder_snow:
+                                    type: number
+                                    unspec: true
+                                fence:
+                                    type: number
+                                    unspec: true
+                                lava:
+                                    type: number
+                                    unspec: true
+                                water:
+                                    type: number
+                                    unspec: true
+                                water_border:
+                                    type: number
+                                    unspec: true
+                                rail:
+                                    type: number
+                                    unspec: true
+                                unpassable_rail:
+                                    type: number
+                                    unspec: true
+                                danger_fire:
+                                    type: number
+                                    unspec: true
+                                damage_fire:
+                                    type: number
+                                    unspec: true
+                                danger_other:
+                                    type: number
+                                    unspec: true
+                                damage_other:
+                                    type: number
+                                    unspec: true
+                                door_open:
+                                    type: number
+                                    unspec: true
+                                door_wood_closed:
+                                    type: number
+                                    unspec: true
+                                door_iron_closed:
+                                    type: number
+                                    unspec: true
+                                breach:
+                                    type: number
+                                    unspec: true
+                                leaves:
+                                    type: number
+                                    unspec: true
+                                sticky_honey:
+                                    type: number
+                                    unspec: true
+                                cocoa:
+                                    type: number
+                                    unspec: true
+                                damage_cautious:
+                                    type: number
+                                    unspec: true
+
+                            unspec: true
+                        repath_interval:
+                            desc: "Recalculate the current path every this many ticks (0 = only when vanilla does). Default 0."
+                            type: integer
+                            unspec: true
+                        allow_break:
+                            desc: "May break blocks in the way. Default false."
+                            enum: [true, false]
+                            unspec: true
+                        allow_place:
+                            desc: "May place blocks to bridge / pillar (uses throwaway items). Default false."
+                            enum: [true, false]
+                            unspec: true
+                        allow_parkour:
+                            desc: "May jump gaps. Default true."
+                            enum: [true, false]
+                            unspec: true
+                        allow_sprint:
+                            desc: "May sprint on long paths. Default true."
+                            enum: [true, false]
+                            unspec: true
+                        throwaway:
+                            desc: "Items it may place with allow_place. Default dirt, cobblestone, netherrack, cobbled_deepslate, stone."
+                            type: list
+                            vals:
+                                link: identifier
+                            unspec: true
+                        never_break:
+                            desc: "With allow_break: blocks it must never break."
+                            link: block_condition
+                            unspec: true
                     string-origins:see_invisible:
                         opacity:
                             desc: "How visible revealed entities are. Default 0.5."
@@ -8607,7 +9407,7 @@ links:
                             unspec: true
                         key:
                             desc: "Key that opens it. Default the primary active key."
-                            link: keybind
+                            link: keybind_unspec
                             unspec: true
                         cook_speed:
                             desc: "Speed multiplier, above 0. Default 1.0."
@@ -8664,7 +9464,7 @@ links:
                             unspec: true
                         key:
                             desc: "Key that opens it. Default the primary active key."
-                            link: keybind
+                            link: keybind_unspec
                             unspec: true
                         cook_speed:
                             desc: "Speed multiplier, above 0. Default 1.0."
@@ -8721,7 +9521,7 @@ links:
                             unspec: true
                         key:
                             desc: "Key that opens it. Default the primary active key."
-                            link: keybind
+                            link: keybind_unspec
                             unspec: true
                         open_with_key:
                             desc: "false = only open_station opens it. Default true."
@@ -9265,7 +10065,7 @@ links:
                             unspec: true
                         range:
                             desc: "Default 100."
-                            link: number_or_expression
+                            link: number_or_expression_unspec
                             unspec: true
                         same_dimension:
                             desc: "Default false."
@@ -9281,7 +10081,7 @@ links:
                             unspec: true
                         cooldown:
                             desc: "Default 0."
-                            link: number_or_expression
+                            link: number_or_expression_unspec
                             unspec: true
                         hud_render:
                             desc: ""
@@ -9293,7 +10093,7 @@ links:
                             unspec: true
                         update_delay:
                             desc: ""
-                            link: number_or_expression
+                            link: number_or_expression_unspec
                             unspec: true
                         bientity_action:
                             desc: "Holder to the entity clicked in the photo."
@@ -9534,7 +10334,7 @@ links:
                             default: true
                         start_value:
                             desc: "Ticks left when the power is first given (0 = ready right away). Default 0."
-                            link: number_or_expression
+                            link: number_or_expression_unspec
                             unspec: true
                         on_change:
                             desc: Actions to run when the value changes, each with an optional test on the new value — see Reacting to changes.
@@ -9846,6 +10646,44 @@ links:
                             desc: Exhaustion added each interval.
                             type: number
                     string-origins:extra_trades:
+                        replace:
+                            desc: "Old name of modify_trade: same fields, but replace defaults to false here. Hide the merchant's own trades that pass sell_condition / buy_condition (all of them if neither is set). false = only add. Default false here."
+                            enum: [true, false]
+                            unspec: true
+                        sell_condition:
+                            desc: "With replace: only hide trades whose RESULT item passes."
+                            link: item_condition
+                            unspec: true
+                        buy_condition:
+                            desc: "With replace: only hide trades whose first COST item passes."
+                            link: item_condition
+                            unspec: true
+                        restock:
+                            desc: When the added trades refill. Default job_site. Nitwits and wandering traders can restock too.
+                            unspec: true
+                            or:
+                              - title: simple
+                                enum: [job_site, interval, never]
+                              - title: object
+                                type: object
+                                props:
+                                    mode:
+                                        desc: "job_site = refill when the villager works at its workstation (like vanilla); interval = every interval ticks; never = no refill. Default interval if interval is set, else job_site."
+                                        enum: [job_site, interval, never]
+                                        unspec: true
+                                    interval:
+                                        desc: "Ticks between refills for interval. Default 24000 (one day)."
+                                        type: integer
+                                        min: 1
+                                        unspec: true
+                                    condition:
+                                        desc: "Only refill while this passes (entity condition on the merchant)."
+                                        link: entity_condition
+                                        unspec: true
+                                    reroll:
+                                        desc: "Roll loot-table trade items again on each refill. Default false."
+                                        enum: [true, false]
+                                        unspec: true
                         bientity_condition:
                             href: https://0vergrown.github.io/Handbook/docs/datapack/powers/extra_trades/
                             desc: If set, only merchants that pass this condition get the trades. The actor is the player and the target is the merchant.
@@ -9858,6 +10696,7 @@ links:
                                 props:
                                     buy:
                                         desc: What the merchant wants.
+                                        required: true
                                         or:
                                           - title: Item Stack
                                             link: item_stack
@@ -9870,6 +10709,7 @@ links:
                                                     required: true
                                     buy_b:
                                         desc: A second item the merchant wants as well.
+                                        unspec: true
                                         or:
                                           - title: Item Stack
                                             link: item_stack
@@ -9882,6 +10722,7 @@ links:
                                                     required: true
                                     sell:
                                         desc: What the merchant gives.
+                                        required: true
                                         or:
                                           - title: Item Stack
                                             link: item_stack
@@ -9895,15 +10736,121 @@ links:
                                     max_uses:
                                         desc: How many times the trade can be used before it sells out.
                                         type: integer
+                                        min: 1
                                         default: 12
                                     xp:
                                         desc: The trading experience the merchant earns each time.
                                         type: integer
+                                        min: 0
                                         default: 1
                                     price_multiplier:
-                                        desc: How strongly demand raises the price of buy when the merchant restocks.
+                                        desc: How much demand / reputation move the price. Default 0.05.
                                         type: number
-                                        default: 0
+                                        min: 0
+                                        default: 0.05
+                    string-origins:modify_trade:
+                        replace:
+                            desc: "Hide the merchant's own trades that pass sell_condition / buy_condition (all of them if neither is set). false = only add. Default true."
+                            enum: [true, false]
+                            unspec: true
+                        sell_condition:
+                            desc: "With replace: only hide trades whose RESULT item passes."
+                            link: item_condition
+                            unspec: true
+                        buy_condition:
+                            desc: "With replace: only hide trades whose first COST item passes."
+                            link: item_condition
+                            unspec: true
+                        restock:
+                            desc: When the added trades refill. Default job_site. Nitwits and wandering traders can restock too.
+                            unspec: true
+                            or:
+                              - title: simple
+                                enum: [job_site, interval, never]
+                              - title: object
+                                type: object
+                                props:
+                                    mode:
+                                        desc: "job_site = refill when the villager works at its workstation (like vanilla); interval = every interval ticks; never = no refill. Default interval if interval is set, else job_site."
+                                        enum: [job_site, interval, never]
+                                        unspec: true
+                                    interval:
+                                        desc: "Ticks between refills for interval. Default 24000 (one day)."
+                                        type: integer
+                                        min: 1
+                                        unspec: true
+                                    condition:
+                                        desc: "Only refill while this passes (entity condition on the merchant)."
+                                        link: entity_condition
+                                        unspec: true
+                                    reroll:
+                                        desc: "Roll loot-table trade items again on each refill. Default false."
+                                        enum: [true, false]
+                                        unspec: true
+                        bientity_condition:
+                            href: https://0vergrown.github.io/Handbook/docs/datapack/powers/modify_trade/
+                            desc: If set, only merchants that pass this condition get the trades. The actor is the player and the target is the merchant.
+                            link: bientity_condition
+                        trades:
+                            desc: The trades to add, in order. Each one is described below.
+                            type: list
+                            vals:
+                                type: object
+                                props:
+                                    buy:
+                                        desc: What the merchant wants.
+                                        required: true
+                                        or:
+                                          - title: Item Stack
+                                            link: item_stack
+                                          - title: Loot Table
+                                            type: object
+                                            props:
+                                                loot_table:
+                                                    desc: "The id of an existing loot table; one item from it is used for this side of the trade."
+                                                    link: meta_loot_table
+                                                    required: true
+                                    buy_b:
+                                        desc: A second item the merchant wants as well.
+                                        unspec: true
+                                        or:
+                                          - title: Item Stack
+                                            link: item_stack
+                                          - title: Loot Table
+                                            type: object
+                                            props:
+                                                loot_table:
+                                                    desc: "The id of an existing loot table; one item from it is used for this side of the trade."
+                                                    link: meta_loot_table
+                                                    required: true
+                                    sell:
+                                        desc: What the merchant gives.
+                                        required: true
+                                        or:
+                                          - title: Item Stack
+                                            link: item_stack
+                                          - title: Loot Table
+                                            type: object
+                                            props:
+                                                loot_table:
+                                                    desc: "The id of an existing loot table; one item from it is used for this side of the trade."
+                                                    link: meta_loot_table
+                                                    required: true
+                                    max_uses:
+                                        desc: How many times the trade can be used before it sells out.
+                                        type: integer
+                                        min: 1
+                                        default: 12
+                                    xp:
+                                        desc: The trading experience the merchant earns each time.
+                                        type: integer
+                                        min: 0
+                                        default: 1
+                                    price_multiplier:
+                                        desc: How much demand / reputation move the price. Default 0.05.
+                                        type: number
+                                        min: 0
+                                        default: 0.05
                     string-origins:fire_projectile:
                         count:
                             href: https://0vergrown.github.io/Handbook/docs/datapack/powers/fire_projectile/
@@ -13967,6 +14914,12 @@ links:
           - type: number
           - title: expression
             link: expression
+    number_or_expression_unspec:
+        unspec: true
+        or:
+          - type: number
+          - title: expression
+            link: expression
     fabric_load_conditions:
         desc: Checks if namespaces or mods are loaded, and loads this power if true.
         type: object
@@ -14414,6 +15367,24 @@ links:
                 continuous:
                     desc: If false, the power activates once when the key is first pressed. If true, it tries to activate every tick the key is held (still respecting cooldown and conditions).
                     type: boolean
+    keybind_unspec:
+        unspec: true
+        href: https://0vergrown.github.io/Handbook/docs/datapack/data-types/key
+        desc: Defines which key an active power reacts to - a built-in key or one you define in a datapack. See the doc for more information.
+        or:
+          - title: simple
+            aliases: [old,string]
+            link: meta_keybind
+          - title: advanced
+            aliases: [new,object]
+            type: object
+            props:
+                key:
+                    desc: The keybinding’s translation key.
+                    link: meta_keybind
+                continuous:
+                    desc: If false, the power activates once when the key is first pressed. If true, it tries to activate every tick the key is held (still respecting cooldown and conditions).
+                    type: boolean
     loot_table:
         type: object
         props:
@@ -14695,11 +15666,11 @@ links:
                         string-apoli:image:
                             x:
                                 desc: "Position from the anchor corner. Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             y:
                                 desc: "Position from the anchor corner. Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             anchor:
                                 desc: "Which corner / edge x and y are measured from. Default top_left."
@@ -14707,11 +15678,11 @@ links:
                                 unspec: true
                             width:
                                 desc: "Default per element: image / tooltip 16, text 0, text_box 100, button 80, slider 150, entity 50, slot 18."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             height:
                                 desc: "Default per element: image / tooltip 16, text 0, text_box 16, button 20, slider 20, entity 70, slot 18."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             relative_to:
                                 desc: "Measure from the panel or the whole window. Default panel."
@@ -14736,11 +15707,11 @@ links:
                                 required: true
                             u:
                                 desc: "Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             v:
                                 desc: "Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             texture_width:
                                 desc: "Size of the whole texture sheet. Default the element's size."
@@ -14754,23 +15725,23 @@ links:
                                 unspec: true
                             red:
                                 desc: "Tint, 0 to 1. Default 1."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             green:
                                 desc: "Tint, 0 to 1. Default 1."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             blue:
                                 desc: "Tint, 0 to 1. Default 1."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             alpha:
                                 desc: "Tint, 0 to 1. Default 1."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             progress:
                                 desc: "0 to 1: draw only that part, for bars."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             progress_direction:
                                 desc: "Default right; horizontal = right, vertical = up."
@@ -14783,11 +15754,11 @@ links:
                         string-apoli:text:
                             x:
                                 desc: "Position from the anchor corner. Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             y:
                                 desc: "Position from the anchor corner. Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             anchor:
                                 desc: "Which corner / edge x and y are measured from. Default top_left."
@@ -14795,11 +15766,11 @@ links:
                                 unspec: true
                             width:
                                 desc: "Default per element: image / tooltip 16, text 0, text_box 100, button 80, slider 150, entity 50, slot 18."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             height:
                                 desc: "Default per element: image / tooltip 16, text 0, text_box 16, button 20, slider 20, entity 70, slot 18."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             relative_to:
                                 desc: "Measure from the panel or the whole window. Default panel."
@@ -14828,23 +15799,23 @@ links:
                                 unspec: true
                             red:
                                 desc: "Tint, 0 to 1. Default 1."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             green:
                                 desc: "Tint, 0 to 1. Default 1."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             blue:
                                 desc: "Tint, 0 to 1. Default 1."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             alpha:
                                 desc: "Tint, 0 to 1. Default 1."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             scale:
                                 desc: "Default 1."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             shadow:
                                 desc: "Default true."
@@ -14857,11 +15828,11 @@ links:
                         string-apoli:tooltip:
                             x:
                                 desc: "Position from the anchor corner. Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             y:
                                 desc: "Position from the anchor corner. Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             anchor:
                                 desc: "Which corner / edge x and y are measured from. Default top_left."
@@ -14869,11 +15840,11 @@ links:
                                 unspec: true
                             width:
                                 desc: "Default per element: image / tooltip 16, text 0, text_box 100, button 80, slider 150, entity 50, slot 18."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             height:
                                 desc: "Default per element: image / tooltip 16, text 0, text_box 16, button 20, slider 20, entity 70, slot 18."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             relative_to:
                                 desc: "Measure from the panel or the whole window. Default panel."
@@ -14895,11 +15866,11 @@ links:
                         string-apoli:text_box:
                             x:
                                 desc: "Position from the anchor corner. Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             y:
                                 desc: "Position from the anchor corner. Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             anchor:
                                 desc: "Which corner / edge x and y are measured from. Default top_left."
@@ -14907,11 +15878,11 @@ links:
                                 unspec: true
                             width:
                                 desc: "Default per element: image / tooltip 16, text 0, text_box 100, button 80, slider 150, entity 50, slot 18."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             height:
                                 desc: "Default per element: image / tooltip 16, text 0, text_box 16, button 20, slider 20, entity 70, slot 18."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             relative_to:
                                 desc: "Measure from the panel or the whole window. Default panel."
@@ -14979,11 +15950,11 @@ links:
                         string-apoli:button:
                             x:
                                 desc: "Position from the anchor corner. Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             y:
                                 desc: "Position from the anchor corner. Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             anchor:
                                 desc: "Which corner / edge x and y are measured from. Default top_left."
@@ -14991,11 +15962,11 @@ links:
                                 unspec: true
                             width:
                                 desc: "Default per element: image / tooltip 16, text 0, text_box 100, button 80, slider 150, entity 50, slot 18."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             height:
                                 desc: "Default per element: image / tooltip 16, text 0, text_box 16, button 20, slider 20, entity 70, slot 18."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             relative_to:
                                 desc: "Measure from the panel or the whole window. Default panel."
@@ -15056,11 +16027,11 @@ links:
                                 unspec: true
                             text_x:
                                 desc: "Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             text_y:
                                 desc: "Default centered."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             texture_width:
                                 desc: ""
@@ -15090,16 +16061,16 @@ links:
                                 unspec: true
                             cooldown:
                                 desc: "Ticks. Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                         string-apoli:slider:
                             x:
                                 desc: "Position from the anchor corner. Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             y:
                                 desc: "Position from the anchor corner. Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             anchor:
                                 desc: "Which corner / edge x and y are measured from. Default top_left."
@@ -15107,11 +16078,11 @@ links:
                                 unspec: true
                             width:
                                 desc: "Default per element: image / tooltip 16, text 0, text_box 100, button 80, slider 150, entity 50, slot 18."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             height:
                                 desc: "Default per element: image / tooltip 16, text 0, text_box 16, button 20, slider 20, entity 70, slot 18."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             relative_to:
                                 desc: "Measure from the panel or the whole window. Default panel."
@@ -15149,19 +16120,19 @@ links:
                                 unspec: true
                             min:
                                 desc: "Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             max:
                                 desc: "Default 100."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             step:
                                 desc: "Default 1."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             start_value:
                                 desc: "Default min."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             text:
                                 desc: "Label; $(slider) is the value."
@@ -15186,11 +16157,11 @@ links:
                         string-apoli:entity:
                             x:
                                 desc: "Position from the anchor corner. Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             y:
                                 desc: "Position from the anchor corner. Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             anchor:
                                 desc: "Which corner / edge x and y are measured from. Default top_left."
@@ -15198,11 +16169,11 @@ links:
                                 unspec: true
                             width:
                                 desc: "Default per element: image / tooltip 16, text 0, text_box 100, button 80, slider 150, entity 50, slot 18."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             height:
                                 desc: "Default per element: image / tooltip 16, text 0, text_box 16, button 20, slider 20, entity 70, slot 18."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             relative_to:
                                 desc: "Measure from the panel or the whole window. Default panel."
@@ -15258,7 +16229,7 @@ links:
                                 unspec: true
                             scale:
                                 desc: "Default fits the box."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             show_scale:
                                 desc: "Default false."
@@ -15266,16 +16237,16 @@ links:
                                 unspec: true
                             fit_scale:
                                 desc: "Default 1."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                         string-apoli:slot:
                             x:
                                 desc: "Position from the anchor corner. Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             y:
                                 desc: "Position from the anchor corner. Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             anchor:
                                 desc: "Which corner / edge x and y are measured from. Default top_left."
@@ -15283,11 +16254,11 @@ links:
                                 unspec: true
                             width:
                                 desc: "Default per element: image / tooltip 16, text 0, text_box 100, button 80, slider 150, entity 50, slot 18."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             height:
                                 desc: "Default per element: image / tooltip 16, text 0, text_box 16, button 20, slider 20, entity 70, slot 18."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             relative_to:
                                 desc: "Measure from the panel or the whole window. Default panel."
@@ -15334,11 +16305,11 @@ links:
                         string-apoli:slot_grid:
                             x:
                                 desc: "Position from the anchor corner. Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             y:
                                 desc: "Position from the anchor corner. Default 0."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             anchor:
                                 desc: "Which corner / edge x and y are measured from. Default top_left."
@@ -15346,11 +16317,11 @@ links:
                                 unspec: true
                             width:
                                 desc: "Default per element: image / tooltip 16, text 0, text_box 100, button 80, slider 150, entity 50, slot 18."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             height:
                                 desc: "Default per element: image / tooltip 16, text 0, text_box 16, button 20, slider 20, entity 70, slot 18."
-                                link: number_or_expression
+                                link: number_or_expression_unspec
                                 unspec: true
                             relative_to:
                                 desc: "Measure from the panel or the whole window. Default panel."
@@ -15844,10 +16815,14 @@ links:
                 desc: Determines if the overlay is visible in third person.
                 type: boolean
             gui_scale_lock:
-                desc: Draw at this fixed GUI scale instead of the viewer’s. 0 follows the viewer’s setting.
-                type: integer
-                default: 0
-                min: 0
+                desc: Draw this overlay at this GUI scale whatever the player's setting; 0 = off. An expression is re-read as it's drawn, e.g. "min(gui_scale, 3)" (gui_scale, gui_width, gui_height are the screen size in GUI pixels; window_width and window_height are real window pixels).
+                unspec: true
+                or:
+                  - type: integer
+                    default: 0
+                    min: 0
+                  - title: expression
+                    link: expression
             x:
                 desc: Offset in GUI pixels from the anchor.
                 link: expression
