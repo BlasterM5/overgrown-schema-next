@@ -141,6 +141,7 @@ props:
                         path:
                             type: string
 links:
+    # Local Links
     namespace:
         type: string
         allow: '*a-z0-9_-'
@@ -159,3 +160,4 @@ links:
                 vals:
                     type: string
                     allow: '*a-z0-9_+=<>!-'
+    # Meta Links, dependent to Minecraft's version
