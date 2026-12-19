@@ -163,7 +163,7 @@ links:
     # Meta Links, dependent to Minecraft's version.
     # These are enum fields used for both enums and helper lists.
     # Since 0vergrown's Origins is compatible with multiple versions of MC, really only the data unique to different MC versions needs to change - this lot.
-    # This Datapack version (15) is intended to have data spanning every "backwards compatible" version of 0vergrown's Origins (currently, 15 and 18)
+    # This Datapack version (15) is intended to have data spanning every "backwards compatible" version of 0vergrown's Origins (currently, 15 and 48)
     accessory_slot_type:
         enum: [$Accessories,'charm','hat','face','cape','necklace','back','hand','ring','wrist','belt','anklet','shoes',$Curios,'curio','back','belt','body','bracelet','charm','head','hands','necklace','ring',$Trinkets,'hat','face','necklace','cape','back','belt','shoes','aglet','glove','ring']
     accessory_slot_string:
