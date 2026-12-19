@@ -6441,7 +6441,7 @@ links:
                                 unspec: true
                                 helper:
                                     title: Projectile
-                                    id: enums
+                                    id: meta
                                     list: [projectile_type,mob_type]
                                 link: identifier
                             texture_location:
@@ -6732,7 +6732,7 @@ links:
                                     color				|string		|Sheep wool, or wolf / cat collar color (shulkers: their color variant). A dye color (red, light_blue...), or next, previous, random.
                                 helper:
                                     title: Entity Data
-                                    id: enums
+                                    id: meta
                                     list: entity_data
                                 link: meta_key
                             value:
@@ -6767,7 +6767,7 @@ links:
                                     color				|string		|Sheep wool, or wolf / cat collar color (shulkers: their color variant). A dye color (red, light_blue...), or next, previous, random.
                                 helper:
                                     title: Entity Data
-                                    id: enums
+                                    id: meta
                                     list: entity_data
                                 link: meta_key
                             value:
@@ -6802,7 +6802,7 @@ links:
                                     color				|string		|Sheep wool, or wolf / cat collar color (shulkers: their color variant). A dye color (red, light_blue...), or next, previous, random.
                                 helper:
                                     title: Entity Data
-                                    id: enums
+                                    id: meta
                                     list: entity_data
                                 link: meta_key
                             value:
@@ -11508,7 +11508,7 @@ links:
                             desc: The identifier of the projectile or entity that will be launched.
                             helper:
                                 title: Projectile
-                                id: enums
+                                id: meta
                                 list: [projectile_type,mob_type]
                             link: identifier
                         texture_location:
@@ -12374,7 +12374,7 @@ links:
                             desc: Specifies the location of the shader resource file to use.
                             helper:
                                 title: Post-Processing Shader
-                                id: enums
+                                id: meta
                                 list: shader
                                 folder: assets/shaders/post
                             link: identifier
@@ -14653,13 +14653,13 @@ links:
                             or:
                               - title: single
                                 aliases: [enum,string]
-                                id: enums
+                                id: meta
                                 link: level_event
                               - title: multiple
                                 aliases: [list]
                                 type: list
                                 vals:
-                                    id: enums
+                                    id: meta
                                     link: level_event
                     string-origins:prevent_powers:
                         update_rate:
@@ -14867,7 +14867,7 @@ links:
                                         desc: The slot to change, named the way your accessory mod names it. Trinkets uses group/slot (hand/ring), and Accessories and Curios use the slot name alone (ring).
                                         helper:
                                             title: Accessory Slot
-                                            id: enums
+                                            id: meta
                                             list: accessory_slot_string
                                         link: identifier
                                         required: true
@@ -15056,13 +15056,13 @@ links:
             group:
                 helper:
                     title: Group Slot
-                    id: enums
+                    id: meta
                     list: slot
                 link: identifier
             slot:
                 helper:
                     title: Slot Type
-                    id: enums
+                    id: meta
                     list: accessory_slot_type
                 link: identifier
             index:
@@ -15076,7 +15076,7 @@ links:
             aliases: [string]
             helper:
                 title: Accessory Slot
-                id: enums
+                id: meta
                 list: accessory_slot_string
             link: identifier
           - title: advanced
@@ -15087,7 +15087,7 @@ links:
             vals:
                 helper:
                     title: Accessory Slot
-                    id: enums
+                    id: meta
                     list: accessory_slot_string
                 link: identifier
           - title: advanced_list
@@ -15131,7 +15131,7 @@ links:
     advancement:
         helper:
             title: Advancement
-            id: enums
+            id: meta
             list: advancement
             folder: advancements
         link: identifier
@@ -15307,13 +15307,13 @@ links:
     biome:
         helper:
             title: Biome
-            id: enums
+            id: meta
             list: biome
         link: identifier
     biome_tag:
         helper:
             title: Biome Tag
-            id: enums
+            id: meta
             list: biome_tag
             folder: tags/biomes
         link: identifier
@@ -15321,13 +15321,13 @@ links:
         enum: ['up','down','north','south','east','west']
         unspec: true
     block_state:
-        id: enums
+        id: meta
         link: block_state
         unspec: true
     body_part:
         helper:
             title: Body Parts
-            id: enums
+            id: meta
             list: body_parts
         link: meta_key
     boolean_optional:
@@ -15408,7 +15408,7 @@ links:
                 link: block_condition
     container_type:
         href: https://0vergrown.github.io/Handbook/docs/datapack/data-types/container-type
-        id: enums
+        id: meta
         link: container_type
     crafting_recipe:
         desc: The type of recipe.
@@ -15445,20 +15445,20 @@ links:
     damage_source_name:
         helper:
             title: Damage Source Name
-            id: enums
+            id: meta
             list: damage_source_name
         link: ingredient_key
     damage_type:
         helper:
             title: Damage Type
-            id: enums
+            id: meta
             list: damage_type
             folder: damage_type
         link: identifier
     damage_type_tag:
         helper:
             title: Damage Type Tag
-            id: enums
+            id: meta
             list: damage_type_tag
             folder: tags/damage_types
         link: identifier
@@ -15476,7 +15476,7 @@ links:
     dimension:
         helper:
             title: Dimension
-            id: enums
+            id: meta
             list: dimension
         link: identifier
     easing:
@@ -15504,7 +15504,7 @@ links:
     enchantment:
         helper:
             title: Enchantment
-            id: enums
+            id: meta
             list: enchantment
         link: identifier
     entity_action_target:
@@ -15515,13 +15515,13 @@ links:
     entity_type:
         helper:
             title: Entity Type
-            id: enums
+            id: meta
             list: [mob_type,object_entity,projectile_type]
         link: identifier
     entity_type_tag:
         helper:
             title: Entity Type Tag
-            id: enums
+            id: meta
             list: entity_type_tag
             folder: tags/entity_types
         link: identifier
@@ -15633,18 +15633,18 @@ links:
     features:
         helper:
             title: Features
-            id: enums
+            id: meta
             list: features
         link: identifier
     fluid:
         helper:
             title: Fluid
-            id: enums
+            id: meta
             list: fluid_vanilla
             folder: tags/fluids
         link: meta_key
     fluid_vanilla:
-        id: enums
+        id: meta
         link: fluid_vanilla
     fluid_handling:
         desc: |
@@ -15692,13 +15692,13 @@ links:
     game_event:
         helper:
             title: Game Event
-            id: enums
+            id: meta
             list: game_event
         link: identifier
     game_event_tag:
         helper:
             title: Game Event Tag
-            id: enums
+            id: meta
             list: game_event_tag
             folder: tags/game_events
         link: identifier
@@ -15925,7 +15925,7 @@ links:
     game_rule:
         helper:
             title: Game Rule
-            id: enums
+            id: meta
             list: game_rule
         type: string
     identifier:
@@ -17248,19 +17248,19 @@ links:
     meta_attribute:
         helper:
             title: Attribute
-            id: enums
+            id: meta
             list: attribute
         link: identifier
     meta_block_id:
         helper:
             title: Block
-            id: enum_blocks
+            id: meta
             list: blocks
         link: identifier
     meta_block_tag:
         helper:
             title: Block Tag
-            id: enums
+            id: meta
             list: block_tag
             folder: tags/blocks
         link: identifier
@@ -17314,7 +17314,7 @@ links:
     meta_fluid_tag:
         helper:
             title: Fluid Tag
-            id: enums
+            id: meta
             list: fluid_tag
             folder: tags/fluids
         link: identifier
@@ -17357,7 +17357,7 @@ links:
     meta_keybind:
         helper:
             title: Keybinds
-            id: enums
+            id: meta
             list: meta_keybind
         link: meta_key
     meta_local_power_id:
@@ -17374,20 +17374,20 @@ links:
         desc: A version name such as 1.21.1 or 1.20.1, compared with comparison.
         helper:
             title: Minecraft Version
-            id: enums
+            id: meta
             list: mc_version
         link: meta_key
     meta_origin_id:
         helper:
             title: Origin
-            id: enums
+            id: meta
             list: origins
             folder: origins
         link: identifier
     meta_origin_layer_id:
         helper:
             title: Origin Layer
-            id: enums
+            id: meta
             list: origin_layers
             folder: origin_layers
         link: identifier
@@ -17396,7 +17396,7 @@ links:
     meta_power_id:
         helper:
             title: Power
-            id: enums
+            id: meta
             list: powers
             folder: powers
         link: identifier
@@ -17462,13 +17462,13 @@ links:
     meta_sound_event:
         helper:
             title: Sound Event
-            id: enum_sound_event
+            id: meta
             list: sound_events
         link: identifier
     meta_texture:
         helper:
             title: Texture
-            id: enum_textures
+            id: meta
             list: textures
             folder: assets/textures
         link: identifier
@@ -17477,14 +17477,14 @@ links:
         unspec: true
         helper:
             title: World Data Version
-            id: enums
+            id: meta
             list: world_data_version
         type: integer
         min: 0
     mob_type:
         helper:
             title: Mob Type
-            id: enums
+            id: meta
             list: mob_type
         link: identifier
     model_animation:
@@ -17753,7 +17753,7 @@ links:
         unspec: true
         or:
           - title: simple
-            id: enums
+            id: meta
             link: particle_type
           - title: advanced
             type: object
@@ -17901,7 +17901,7 @@ links:
                     desc: The namespace and ID of the particle type.
                     helper:
                         title: Particle Type
-                        id: enums
+                        id: meta
                         link: particle_type
                     link: identifier
                 params:
@@ -17911,13 +17911,13 @@ links:
     particle_type:
         helper:
             title: Particle Type
-            id: enums
+            id: meta
             list: particle_type
         link: identifier
     player_abilities:
         href: https://0vergrown.github.io/Handbook/docs/datapack/data-types/player-abilities
         desc: A String used to represent a player's ability.
-        id: enums
+        id: meta
         link: player_abilities
     player_model_type:
         desc: A String used to pick one of the two vanilla player skin models.
@@ -18070,7 +18070,7 @@ links:
     projectile_type:
         helper:
             title: Projectile Type
-            id: enums
+            id: meta
             list: projectile_type
         link: identifier
     radial_menu_entry:
@@ -18326,7 +18326,7 @@ links:
             A scale type is written apoli:base. A pehkui: namespace resolves to the matching Apoli type, so ids copied from a Pehkui pack keep working.
         helper:
             title: Scale Type
-            id: enums
+            id: meta
             list: scale_type
         link: identifier
     script_params:
@@ -18378,7 +18378,7 @@ links:
         enum: ['collider','outline','visual']
     sound_category:
         desc: If specified, this specifies the category and options the sound event falls under. Otherwise, uses the category specified in the entity that invoked this action.
-        id: enums
+        id: meta
         link: sound_category
         unspec: true
     space:
@@ -18394,7 +18394,7 @@ links:
                 type:
                     desc: The type of the statistic.
                     href: https://minecraft.wiki/w/Statistics#Statistic_types_and_names
-                    id: enums
+                    id: meta
                     link: statistic
                 id:
                     desc: The name of what is tracked by the statistic.
@@ -18406,12 +18406,12 @@ links:
                     const: "custom"
                 id:
                     desc: The name of the custom statistic.
-                    id: enums
+                    id: meta
                     link: statistic_custom
     status_effect:
         helper:
             title: Status Effect
-            id: enums
+            id: meta
             list: status_effect
             folder: effects
         link: identifier
@@ -18495,14 +18495,14 @@ links:
     structure:
         helper:
             title: Structure
-            id: enums
+            id: meta
             list: structure
         link: identifier
     structure_tag:
         helper:
             title: Structure Tag
             folder: tags/structures
-            id: enums
+            id: meta
             list: structure_tag
         link: identifier
     team:
