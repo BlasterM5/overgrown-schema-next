@@ -433,6 +433,7 @@ links:
                       - origins:difficulty
                       - origins:dimension
                       - origins:disguised
+                      - origins:disguised_as
                       - origins:distance_from_coordinates
                       - origins:elytra_flight_possible
                       - origins:enchantment
@@ -464,6 +465,8 @@ links:
                       - origins:invisible
                       - origins:key_pressed
                       - origins:living
+                      - origins:looking_at_moon
+                      - origins:looking_at_sun
                       - origins:moving
                       - origins:nbt
                       - origins:on_block
@@ -1188,7 +1191,20 @@ links:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-conditions/dimension/
                                 desc: The namespace and ID of the dimension the player needs to be in for this condition to evaluate to true. Namespace and IDs of custom/modded dimensions should also work.
                                 link: dimension
-                        string-origins:disguised: {}
+                        string-origins:disguised:
+                            entity_type:
+                                href: https://0vergrown.github.io/Handbook/docs/datapack/entity-conditions/disguised
+                                desc: "Only a disguise as this kind of entity (an id or a #tag). Leave out every field = any disguise."
+                                link: entity_type_tag_like
+                                unspec: true
+                            player_name:
+                                desc: "Only a disguise as this player (by name)."
+                                type: string
+                                unspec: true
+                            player_uuid:
+                                desc: "Only a disguise as this player (by UUID)."
+                                type: string
+                                unspec: true
                         string-origins:distance_from_coordinates:
                             reference:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-conditions/distance_from_coordinates
@@ -1517,6 +1533,48 @@ links:
                                 max: 40
                                 unspec: true
                         string-origins:living: {}
+                        string-origins:disguised_as:
+                            entity_type:
+                                href: https://0vergrown.github.io/Handbook/docs/datapack/entity-conditions/disguised
+                                desc: "Only a disguise as this kind of entity (an id or a #tag). Leave out every field = any disguise."
+                                link: entity_type_tag_like
+                                unspec: true
+                            player_name:
+                                desc: "Only a disguise as this player (by name)."
+                                type: string
+                                unspec: true
+                            player_uuid:
+                                desc: "Only a disguise as this player (by UUID)."
+                                type: string
+                                unspec: true
+                        string-origins:looking_at_moon:
+                            cone_angle:
+                                href: https://0vergrown.github.io/Handbook/docs/datapack/entity-conditions/looking_at_sun
+                                desc: "How many degrees off it you can look and still count. False without a sky, below the horizon, or with a block in the way (up to 256 blocks)."
+                                type: number
+                                min: 0
+                                max: 180
+                                default: 6
+                            threshold:
+                                desc: "Old way: the lowest dot product between the look and the direction (-1 to 1). Only used when cone_angle is not set."
+                                type: number
+                                min: -1
+                                max: 1
+                                unspec: true
+                        string-origins:looking_at_sun:
+                            cone_angle:
+                                href: https://0vergrown.github.io/Handbook/docs/datapack/entity-conditions/looking_at_sun
+                                desc: "How many degrees off it you can look and still count. False without a sky, below the horizon, or with a block in the way (up to 256 blocks)."
+                                type: number
+                                min: 0
+                                max: 180
+                                default: 6
+                            threshold:
+                                desc: "Old way: the lowest dot product between the look and the direction (-1 to 1). Only used when cone_angle is not set."
+                                type: number
+                                min: -1
+                                max: 1
+                                unspec: true
                         string-origins:moving:
                             horizontally:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-conditions/moving
@@ -2554,6 +2612,7 @@ links:
                       - origins:replacable
                       - origins:script
                       - origins:slipperiness
+                      - origins:standing_on
                       - origins:water_loggable
                       - origins:tick_rate
                       - origins:gamerule
@@ -2812,6 +2871,7 @@ links:
                             compare_to:
                                 desc: The value at which the light level will be compared to.
                                 type: integer
+                        string-origins:standing_on: {}
                         string-origins:movement_blocking: {}
                         string-origins:nbt:
                             nbt:
@@ -4826,6 +4886,8 @@ links:
                       - origins:ender_chest
                       - origins:equipped_item_action
                       - origins:execute_command
+                      - origins:execute_towards_moon
+                      - origins:execute_towards_sun
                       - origins:exhaust
                       - origins:explode
                       - origins:extinguish
@@ -4852,6 +4914,7 @@ links:
                       - origins:rope_pull
                       - origins:scale
                       - origins:set_fall_distance
+                      - origins:set_health
                       - origins:set_on_fire
                       - origins:set_string_resource
                       - origins:swing_hand
@@ -6000,6 +6063,34 @@ links:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/block_action_at
                                 desc: The block action type to execute.
                                 link: block_action
+                            location:
+                                desc: "Run the block action at a spot saved with apoli:save_location instead, in that spot's dimension. x, y and z are then added to it."
+                                link: meta_key
+                                unspec: true
+                            x:
+                                desc: "How far from the entity (or the saved spot) along x. Can be an expression."
+                                link: number_or_expression
+                                default: 0
+                            y:
+                                desc: "How far along y. Can be an expression."
+                                link: number_or_expression
+                                default: 0
+                            z:
+                                desc: "How far along z. Can be an expression."
+                                link: number_or_expression
+                                default: 0
+                            relative:
+                                desc: "On: x, y and z are added to the entity's position (or the saved spot). Off: they are world coordinates."
+                                type: boolean
+                                default: true
+                            space:
+                                desc: "Which directions x, y and z follow (like apoli:teleport): world axes, or the entity's facing / movement."
+                                link: space
+                                default: world
+                            loaded_chunks_only:
+                                desc: "Skip the block when its chunk isn't loaded. Turn off to load it."
+                                type: boolean
+                                default: true
                         string-origins:change_resource:
                             resource:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/change_resource
@@ -6374,6 +6465,22 @@ links:
                             command:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/execute_command
                                 desc: The command to execute on the entity.
+                                type: string
+                                ext: true
+                            facing:
+                                desc: "Runs the command turned toward the sun or the moon (anchored at the eyes), so ^ ^ ^5 is 5 blocks toward it."
+                                enum: ['sun','moon']
+                                unspec: true
+                        string-origins:execute_towards_moon:
+                            command:
+                                href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/execute_command
+                                desc: "The command to run, turned toward the moon (anchored at the eyes), so ^ ^ ^5 is 5 blocks toward it. Same as apoli:execute_command with facing moon."
+                                type: string
+                                ext: true
+                        string-origins:execute_towards_sun:
+                            command:
+                                href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/execute_command
+                                desc: "The command to run, turned toward the sun (anchored at the eyes), so ^ ^ ^5 is 5 blocks toward it. Same as apoli:execute_command with facing sun."
                                 type: string
                                 ext: true
                         string-origins:exhaust:
@@ -7266,6 +7373,12 @@ links:
                                 desc: How the change is spread over ticks.
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/data-types/scale-type/
                                 link: easing
+                        string-origins:set_health:
+                            health:
+                                href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/set_health
+                                desc: "Sets health to exactly this (read on the entity; above max health = max health). 0 or less kills it (generic damage)."
+                                link: number_or_expression
+                                required: true
                         string-origins:set_fall_distance:
                             fall_distance:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/set_fall_distance
@@ -8954,7 +9067,9 @@ links:
           - origins:keep_inventory
           - origins:mob_ai
           - origins:mob_pathing
+          - origins:modify_entity_render
           - origins:model_color
+          - origins:modify_loot_table
           - origins:modify_trade
           - origins:night_vision
           - origins:overlay
@@ -9081,6 +9196,7 @@ links:
           - origins:prevent_elytra_flight
           - origins:prevent_entity_collision
           - origins:prevent_entity_render
+          - origins:prevent_totem_pop
           - origins:prevent_entity_use
           - origins:prevent_feature_render
           - origins:prevent_game_event
@@ -9191,7 +9307,7 @@ links:
                 desc: Free-form labels for this power. Actions that work on powers can select by tag instead of by id — see Tagging powers.
                 link: meta_key_single_or_array
             badges:
-                desc: If set, it will display icon(s) after the name of the power.
+                desc: If set, it will display icon(s) after the name of the power. An empty list [] hides the automatic badges too (also the ones an apoli:multiple collects from its sub-powers).
                 or:
                   - title: file
                     type: list
@@ -12115,10 +12231,133 @@ links:
                     string-origins:recipe:
                         recipe:
                             link: crafting_recipe
+                    string-origins:modify_entity_render:
+                        entity_type:
+                            href: https://0vergrown.github.io/Handbook/docs/datapack/powers/modify_entity_render
+                            desc: "Other entities look like this kind of entity, but ONLY to the holder (a creeper can be a chicken to you and still explode). Also called apoli:perceive_as."
+                            link: entity_type
+                            unspec: true
+                        nbt:
+                            desc: "Data for the look, like /summon (e.g. a horse's Variant)."
+                            link: nbt
+                            unspec: true
+                        entity_data:
+                            desc: "Data for the look in the apoli:modify_entity_data way (custom_name, variant, color...)."
+                            type: list
+                            vals:
+                                type: object
+                            default: []
+                        powers:
+                            desc: "Render powers lent to the shown entity (e.g. apoli:custom_model_render), so only you see its custom model."
+                            link: meta_power_id_array
+                            default: []
+                        entity_condition:
+                            desc: "Only entities that pass this look different."
+                            link: entity_condition
+                        bientity_condition:
+                            desc: "Only entities that pass this (actor = the holder, target = the other entity) look different."
+                            link: bientity_condition
+                    string-origins:modify_loot_table:
+                        loot_table:
+                            href: https://0vergrown.github.io/Handbook/docs/datapack/powers/modify_loot_table
+                            desc: "Which loot tables to change (an id, a pattern, or a list). Changes them in place: add / remove / change pools and entries, or replace the whole table."
+                            or:
+                              - link: identifier
+                              - type: list
+                                vals:
+                                    link: identifier
+                            unspec: true
+                        replace:
+                            desc: "Use another loot table instead: its id. The old replace_loot_table form (a map of old table id to new table id) still works too."
+                            or:
+                              - title: table
+                                link: meta_loot_table
+                              - title: map
+                                type: object
+                                extra:
+                                    link: meta_key_value_regex
+                            unspec: true
+                        add_pools:
+                            desc: "Loot pools to add (vanilla pool format)."
+                            type: list
+                            vals:
+                                type: object
+                            default: []
+                        modify_pools:
+                            desc: "Changes to existing pools."
+                            type: list
+                            vals:
+                                type: object
+                                props:
+                                    pool:
+                                        desc: "Which pool: its number (from 0) or a matcher {item, tag, loot_table, type} for an entry inside it."
+                                        required: true
+                                        or:
+                                          - type: integer
+                                          - type: object
+                                    rolls:
+                                        desc: "New rolls (number provider)."
+                                        type: object
+                                        unspec: true
+                                    bonus_rolls:
+                                        desc: "New bonus rolls (number provider)."
+                                        type: object
+                                        unspec: true
+                                    add_entries:
+                                        desc: "Entries to add (vanilla entry format)."
+                                        type: list
+                                        vals:
+                                            type: object
+                                    remove_entries:
+                                        desc: "Entries to remove: numbers or matchers {item, tag, loot_table, type}."
+                                        type: list
+                                        vals:
+                                            type: object
+                                    modify_entries:
+                                        desc: "Entry changes: {entry (number or matcher), replace (an entry), weight, quality, add_conditions, add_functions}."
+                                        type: list
+                                        vals:
+                                            type: object
+                                    add_conditions:
+                                        desc: "Loot conditions added to the pool."
+                                        type: list
+                                        vals:
+                                            type: object
+                                    add_functions:
+                                        desc: "Loot functions added to the pool."
+                                        type: list
+                                        vals:
+                                            type: object
+                            default: []
+                        remove_pools:
+                            desc: "Pools to remove: numbers (from 0) or matchers {item, tag, loot_table, type}."
+                            type: list
+                            vals:
+                                type: object
+                            default: []
+                        add_functions:
+                            desc: "Loot functions run on the whole table's drops."
+                            type: list
+                            vals:
+                                type: object
+                            default: []
+                        bientity_condition:
+                            desc: "Only when this passes (actor and target of the loot context)."
+                            link: bientity_condition
+                        block_condition:
+                            desc: "Only when the loot context's block passes this."
+                            link: block_condition
+                        item_condition:
+                            desc: "Only when the loot context's item passes this."
+                            link: item_condition
+                        priority:
+                            desc: "Order when several apply."
+                            type: integer
+                            default: 0
                     string-origins:replace_loot_table:
                         bientity_condition:
                             href: https://0vergrown.github.io/Handbook/docs/datapack/powers/replace_loot_table/
-                            desc: If specified, the loot tables will only be replaced if this condition is fulfilled by either or both ’actor’ and ’target’ entities.
+                            desc: (Old name of apoli:modify_loot_table; still works.) If specified, the loot tables will only be replaced if this condition is fulfilled by either or both ’actor’ and ’target’ entities.
                             link: bientity_condition
                         item_condition:
                             desc: If specified, the loot tables will only be replaced if the item in the context of the loot tables fulfill this condition.
@@ -12686,6 +12925,15 @@ links:
                         turn_off_condition:
                             desc: "The player has to pass this to switch the toggle off with its key. It doesn't affect switching on."
                             link: entity_condition
+                        turn_on_action:
+                            desc: "Runs on the entity when the toggle turns on."
+                            link: entity_action
+                        turn_off_action:
+                            desc: "Runs on the entity when the toggle turns off."
+                            link: entity_action
+                        tick_action:
+                            desc: "Runs on the entity every tick while the toggle is on."
+                            link: entity_action
                     string-origins:tooltip:
                         item_condition:
                             href: https://0vergrown.github.io/Handbook/docs/datapack/powers/tooltip/
@@ -14510,6 +14758,11 @@ links:
                         entity_action:
                             desc: If specified, this action will be executed on the entity when death is prevented.
                             link: entity_action
+                    string-origins:prevent_totem_pop:
+                        damage_condition:
+                            href: https://0vergrown.github.io/Handbook/docs/datapack/powers/prevent_totem_pop
+                            desc: "A held Totem of Undying doesn't save the holder: lethal damage still kills and the totem stays in the hand. Only for damage that passes this condition, if set. apoli:prevent_death still saves you (and you keep the totem)."
+                            link: damage_condition
                     string-origins:prevent_elytra_flight:
                         entity_action:
                             href: https://0vergrown.github.io/Handbook/docs/datapack/powers/prevent_elytra_flight/
@@ -16024,7 +16277,7 @@ links:
         enum: ['inventory','power']
     item_slot:
         href: https://0vergrown.github.io/Handbook/docs/datapack/data-types/item-slot
-        desc: Represents a slot from an entity or container's inventory. Refer to the doc for more information.
+        desc: Represents a slot from an entity or container's inventory. Refer to the doc for more information. Players also have player.cursor (the item held on the mouse) and player.crafting.0 to player.crafting.3 (the 2x2 crafting grid).
         type: string
     item_stack:
         type: object
