@@ -209,32 +209,11 @@ props:
         or:
           - title: theme
             aliases: [string]
-            type: string
+            link: identifier
           - title: custom
             aliases: [object]
-            type: object
-            props:
-                background:
-                    desc: A background image (a path ending in .png) or a theme folder.
-                    type: string
-                border:
-                    desc: The border image (path ending in .png).
-                    type: string
-                name_plate:
-                    desc: The name plate image (path ending in .png).
-                    aliases: [nameplate]
-                    type: string
-                scroll_bar:
-                    desc: The scroll bar image (path ending in .png).
-                    aliases: [scrollbar]
-                    type: string
-                impact:
-                    desc: The image used for the impact icons (path ending in .png).
-                    type: string
-                impact_name:
-                    desc: Text shown instead of the impact's name (none / low / medium / high).
-                    id: powers
-                    link: text_component
+            id: origins
+            link: custom_gui_element
 links:
     identifier:
         type: string
