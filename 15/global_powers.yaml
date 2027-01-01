@@ -1,18 +1,34 @@
 type: object
 props:
     entity_types:
-        desc: If specified, the specified powers will only be granted to entities that fulfill this tag-like specifier.
-        type: list
-        vals:
+        desc: "The entity types that get the powers. Entries starting with # are entity type tags. Leave the field out to match every entity."
+        or:
+          - title: single
+            aliases: [string]
             id: powers
             link: entity_type
+          - title: multiple
+            aliases: [list]
+            type: list
+            vals:
+                id: powers
+                link: entity_type
     powers:
-        desc: The ID(s) of the power(s) to grant to entities globally.
+        desc: The powers to grant.
+        required: true
         type: list
         large: true
         vals:
             id: powers
             link: meta_power_id
+    replace:
+        desc: Discards the powers that every set with an earlier order gave this entity type, then adds these.
+        type: boolean
     order:
-        desc: Determines the order at which the global power set is applied. Defaults to 0.
+        desc: Which sets apply first. Ties are broken by file ID.
         type: integer
+        default: 0
+    loading_priority:
+        desc: When two data packs define the same file ID, the higher value wins.
+        type: integer
+        default: 0

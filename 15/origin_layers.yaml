@@ -3,7 +3,6 @@ props:
     order:
         desc: Order when several layers are chosen in turn. Lowest first.
         type: integer
-        unspec: true
     origins:
         href: https://0vergrown.github.io/Handbook/docs/datapack/origins/layers/
         desc: The origins offered in this layer.
@@ -220,7 +219,6 @@ links:
         allow: '*a-z0-9_#\/:.-'
     boolean_optional:
         enum: ['true','false']
-        unspec: true
     weight_map:
         allowkey: '*a-z0-9_#\/:.-'
         type: integer

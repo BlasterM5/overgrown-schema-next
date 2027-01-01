@@ -121,7 +121,6 @@ links:
                 desc: True if the block is closely above a campfire or soul campfire.
                 link: boolean_optional
     entity_preds:
-        unspec: true
         or:
           - title: single
             aliases: [object]
@@ -223,7 +222,6 @@ links:
                                     default: false
                     gamemode:
                         enum: [survival, adventure, creative, spectator]
-                        unspec: true
                     level:
                         desc: The experience level of the player.
                         link: intmm
@@ -414,7 +412,6 @@ links:
                     max:
                         type: number
     intmm0:
-        unspec: true
         or:
           - title: exact
             aliases: [integer]
@@ -431,7 +428,6 @@ links:
                     type: integer
                     min: 0
     intmm:
-        unspec: true
         or:
           - title: exact
             aliases: [integer]
@@ -445,7 +441,6 @@ links:
                 max:
                     type: integer
     nummm0:
-        unspec: true
         or:
           - title: exact
             aliases: [number]
@@ -462,7 +457,6 @@ links:
                     type: number
                     min: 0
     nummm:
-        unspec: true
         or:
           - title: exact
             aliases: [number]
@@ -477,7 +471,6 @@ links:
                     type: number
     intprov:
         desc: An integer number provider.
-        unspec: true
         or:
           - title: simple
             aliases: [integer]
@@ -505,7 +498,6 @@ links:
                                 link: numprov
                         string-score:
                             target:
-                                unspec: true
                                 or:
                                   - title: simple
                                     aliases: [string]
@@ -532,7 +524,6 @@ links:
                                 type: integer
     numprov:
         desc: A number provider.
-        unspec: true
         or:
           - title: simple
             aliases: [number]
@@ -563,7 +554,6 @@ links:
                                 link: numprov
                         string-score:
                             target:
-                                unspec: true
                                 or:
                                   - title: simple
                                     aliases: [enum]
@@ -723,7 +713,6 @@ links:
                     string-time_check:
                         value:
                             desc: Time in ticks or range of times to compare with the current time.
-                            unspec: true
                             or:
                               - title: exact
                                 aliases: [integer]
@@ -753,7 +742,6 @@ links:
                             link: intprov
                         range:
                             desc: Range or exact value to compare to.
-                            unspec: true
                             or:
                               - title: exact
                                 aliases: [integer]
@@ -785,7 +773,6 @@ links:
         allow: '*a-z0-9_#\/:.-'
     boolean_optional:
         enum: [true,false]
-        unspec: true
 or:
   - title: single
     aliases: [object]

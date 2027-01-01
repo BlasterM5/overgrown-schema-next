@@ -17,34 +17,11 @@ props:
                     trigger:
                         type: string
                         allow: '*a-z0-9_\/:.-'
+                        required: true
                 extra:
                     id: powers
                     link: nany
 links:
-    damage:
-        desc: Checks the damage done to the player. Missing corresponding list of predicates.
-        type: object
-        props:
-            blocked:
-                desc: Checks if the damage was successfully blocked.
-                enum: [true, false]
-                unspec: true
-            dealt:
-                desc: Checks the amount of incoming damage before damage reduction.
-                id: predicates
-                link: nummm0
-            taken:
-                desc: Checks the amount of incoming damage after damage reduction.
-                id: predicates
-                link: nummm0
-            source_entity:
-                desc: Checks the entity that was the source of the damage (for example, the skeleton that shot the arrow).
-                id: predicates
-                link: entity_pred
-            type:
-                desc: Checks the type of damage done.
-                id: predicates
-                link: damage_pred
     advancement_base:
         type: object
         props:
@@ -64,14 +41,14 @@ links:
                                 link: nbt
                     title:
                         desc: The title for this advancement.
-                        id: item_modifiers
+                        id: meta
                         link: jsontxt
                     description:
                         desc: The description of the advancement.
-                        id: item_modifiers
+                        id: meta
                         link: jsontxt
                     frame:
-                        desc: he optional type of frame for the icon. challenge for a tile with a more fancy spiked border as it is used for the kill all mobs advancement, goal for a tile with a rounded border as it is used for the full beacon advancement, task for a normal tile.
+                        desc: The optional type of frame for the icon. challenge for a tile with a more fancy spiked border as it is used for the kill all mobs advancement, goal for a tile with a rounded border as it is used for the full beacon advancement, task for a normal tile.
                         enum: [task, goal, challenge]
                     background:
                         desc: The optional directory for the background to use in this advancement tab (used only for the root advancement).
@@ -119,10 +96,35 @@ links:
                         desc: A function to run. Function tags are not allowed.
                         type: string
                         allow: '*a-z0-9_\/:.-'
+    damage:
+        desc: Checks the damage done to the player. Missing corresponding list of predicates.
+        type: object
+        props:
+            blocked:
+                desc: Checks if the damage was successfully blocked.
+                type: boolean
+                required: true
+            dealt:
+                desc: Checks the amount of incoming damage before damage reduction.
+                id: predicates
+                link: nummm0
+            taken:
+                desc: Checks the amount of incoming damage after damage reduction.
+                id: predicates
+                link: nummm0
+            source_entity:
+                desc: Checks the entity that was the source of the damage (for example, the skeleton that shot the arrow).
+                id: predicates
+                link: entity_pred
+            type:
+                desc: Checks the type of damage done.
+                id: predicates
+                link: damage_pred
     trigger:
         type: object
         props:
             trigger:
+                required: true
                 enum:
                   - $Origins
                   - origins:chose_origin
